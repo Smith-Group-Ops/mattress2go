@@ -47,7 +47,7 @@ export const PROMO: PromoConfig = {
             ],
             details: ['Cooling gel comfort layer', 'Pocket-coil support', 'Limited quantities'],
             ctaLabel: 'Shop mattresses',
-            ctaHref: '/products/cool-lux-cool-gel-pocket-coil-mattress-black-friday-special', // TODO(GS-147): confirm button destination
+            ctaHref: '/products/cool-lux-cool-gel-pocket-coil-mattress-christmas-special', // TODO(GS-147): confirm button destination
         },
         {
             id: 'glacier-ice-adjustable',
@@ -55,7 +55,7 @@ export const PROMO: PromoConfig = {
             prices: [{ size: 'Queen or King', price: '$1,999', wasPrice: '$8,000' }],
             details: ['Wireless head-and-foot adjustable base', 'First 200 customers only', 'Free delivery and pillows not included'],
             ctaLabel: 'Shop mattresses',
-            ctaHref: '/products/eclipse-ice-series-y-plush-eurotop-adjustable-base-black-friday-combo', // TODO(GS-147): confirm button destination
+            ctaHref: '/products/eclipse-ice-series-y-plush-eurotop-adjustable-base-christmas-combo', // TODO(GS-147): confirm button destination
         },
     ],
 };
