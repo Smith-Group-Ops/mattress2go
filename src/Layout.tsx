@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import HeaderNav from './components/HeaderNav';
 import Footer from './components/Footer';
 import { SITE_NAME, DESCRIPTION } from './constants';
@@ -11,6 +12,10 @@ interface LayoutProps {
 }
 
 const Layout: React.FC<LayoutProps> = ({ title, children }) => {
+    const { pathname } = useLocation();
+    // One address per page: this origin, no trailing slash (index.html must not set a canonical).
+    const canonical = `https://mattress2gooutlet.com${pathname.replace(/(.)\/+$/, '$1')}`;
+
     React.useEffect(() => {
         document.title = `${title} - ${SITE_NAME}`;
         const metaDescription = document.querySelector('meta[name="description"]');
@@ -21,6 +26,7 @@ const Layout: React.FC<LayoutProps> = ({ title, children }) => {
 
     return (
         <div className="flex flex-col min-h-screen">
+            <link rel="canonical" href={canonical} />
             <HeaderNav />
             <main className="grow">
                 {children}

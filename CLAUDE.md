@@ -29,3 +29,7 @@ npm run lint      # eslint .
 ## Seasonal promo pop-up
 
 `src/components/PromoPopup.tsx` (mounted in `Layout.tsx`) reads its copy from `src/constants/promo.ts` (`PROMO`: eyebrow, headline, `startsAt`/`endsAt`, `delayMs`, two offers with prices and button routes). Homepage (`/`) only, shown on every homepage visit after `delayMs`; closing it hides it until the next homepage load. It shows with `?promo=preview` (remembered for the tab session, ignores dates) or when `VITE_PROMO_ENABLED=true` and now is inside the date window. Current campaign: **Christmas Sale / Christmas Specials** (renamed from Black Friday in Dec 2026, GS-147); button links go to the `...-christmas-special` (Cool Lux) and `...-christmas-combo` (Eclipse Ice) product pages; product names, descriptions and slugs live in the `admin/` database, so a rename there means updating `ctaHref` in `promo.ts`. The CTA fires the `VITE_GOOGLE_ADS_LABEL_PROMO` conversion through `src/lib/googleAds.ts`. Same component and config shape in all five storefronts.
+
+## Canonical tag
+
+`Layout.tsx` sets `<link rel="canonical">` per page (`https://mattress2gooutlet.com` + path, trailing slash removed). Do not put a canonical in `index.html`: every path gets that file, so a static one tells Google each page is a copy of the homepage.
