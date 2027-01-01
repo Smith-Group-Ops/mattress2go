@@ -4,6 +4,7 @@ import Layout from '../Layout';
 const NotFoundPage = () => {
     return (
         <Layout title="Page Not Found">
+            <meta name="robots" content="noindex" />
             <div className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-3xl flex-col items-center justify-center px-6 py-24 sm:py-32 lg:px-8">
                 <p className="text-base font-semibold text-copa-blue-700">404</p>
                 <h1 className="mt-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">Page not found</h1>

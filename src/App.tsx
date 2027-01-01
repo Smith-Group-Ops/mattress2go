@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import FullScreenPromoOverlay from './components/FullScreenPromoOverlay';
 import Home from './pages/Home';
 import ContactPage from './pages/ContactPage';
@@ -30,6 +30,8 @@ function App() {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms" element={<TermsPage />} />
+            {/* Old address Google still crawls */}
+            <Route path="/about" element={<Navigate to="/contact" replace />} />
             <Route path="*" element={<NotFoundPage />} />
             {/* Add more routes here as they are created */}
         </Routes>

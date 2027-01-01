@@ -33,3 +33,7 @@ npm run lint      # eslint .
 ## Canonical tag
 
 `Layout.tsx` sets `<link rel="canonical">` per page (`https://mattress2gooutlet.com` + path, trailing slash removed). Do not put a canonical in `index.html`: every path gets that file, so a static one tells Google each page is a copy of the homepage.
+
+## Old URLs and Not Found
+
+`/about` has no page but Google still crawls it, so `App.tsx` redirects it (client-side) to `/contact`. There is no About page. `NotFoundPage` adds `<meta name="robots" content="noindex">` (the server answers 200 for every path, so this is what keeps dead URLs out of Google). A missing product on `/products/:slug` redirects to `/shop`.

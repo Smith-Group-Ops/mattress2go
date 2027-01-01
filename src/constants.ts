@@ -161,7 +161,6 @@ export const FOOTER_LINKS: FooterSection[] = [
   {
     label: "About",
     links: [
-      { label: "About Us", href: "/about" },
       { label: "Contact", href: "/contact" },
       // { label: "Visit Us", href: "/visit-us" },
       { label: "Financing", href: "/financing" },
